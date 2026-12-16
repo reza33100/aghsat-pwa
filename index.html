@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17494d">
+<title>دفترچه اقساط</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <button id="prev" aria-label="ماه قبل">‹</button>
+    <h1 id="title"></h1>
+    <button id="next" aria-label="ماه بعد">›</button>
+  </div>
+  <div class="pick">
+    <select id="selMonth" aria-label="ماه"></select>
+    <select id="selYear" aria-label="سال"></select>
+    <button id="today">ماه جاری</button>
+  </div>
+</header>
+<main>
+  <section id="home"></section>
+  <section id="manage" hidden>
+    <h2>همه اقساط</h2>
+    <div id="list"></div>
+    <div class="backup">
+      <button id="export">تهیه پشتیبان</button>
+      <button id="import">بازیابی پشتیبان</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+</main>
+<nav>
+  <button id="tabHome" class="on">پرداخت‌ها</button>
+  <button id="add" class="add">＋ قسط جدید</button>
+  <button id="tabManage">مدیریت</button>
+</nav>
+<dialog id="dlg">
+  <form id="form">
+    <h2 id="formTitle"></h2>
+    <label>عنوان قسط<input id="fTitle" required maxlength="60"></label>
+    <label>مبلغ هر قسط (تومان)<input id="fAmount" required inputmode="numeric"></label>
+    <fieldset><legend>ماه شروع</legend><select id="sm"></select><select id="sy"></select></fieldset>
+    <fieldset><legend>ماه پایان</legend><select id="em"></select><select id="ey"></select></fieldset>
+    <p id="error" role="alert"></p>
+    <div class="row"><button class="primary">ذخیره</button><button type="button" id="cancel">انصراف</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
