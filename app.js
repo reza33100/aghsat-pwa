@@ -91,6 +91,17 @@ function renderHome() {
   }
   const home = $('home');
   home.replaceChildren();
+  let monthSum = 0, restSum = 0;
+  for (const item of items)
+    for (let m = Math.max(item.start, selected); m <= item.end; m++)
+      if (!item.paid.includes(m)) { restSum += item.amount; if (m === selected) monthSum += item.amount; }
+  const sums = el('div', 'sums');
+  for (const [t, v] of [['مانده قسط این ماه', monthSum], ['مانده کل ماه‌های باقیمانده', restSum]]) {
+    const box = el('div');
+    box.append(el('span', '', t), el('b', '', money(v)));
+    sums.append(box);
+  }
+  home.append(sums);
   const group = (title, list) => {
     if (list.length) home.append(el('h2', '', title), ...list.sort((a, b) => a.month - b.month).map(coupon));
   };

@@ -46,3 +46,4 @@ legend{margin-bottom:4px}
 #error{color:#ad2e24;margin-bottom:8px}
 .row button{flex:1}
 :focus-visible{outline:3px solid #e3a018}
+.sums{display:flex;gap:8px;margin-top:14px}.sums div{flex:1;background:var(--ink);color:#fff;border-radius:14px;padding:12px}.sums span{display:block;font-size:.8rem;opacity:.8}.sums b{display:block;font-size:1.05rem;margin-top:4px}
